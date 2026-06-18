@@ -427,6 +427,7 @@ Tools that exploit the Mac mini's unique hardware - Neural Engine, Metal Perform
 - [Langfuse](https://langfuse.com) - Open-source LLM engineering platform. ![Docker](https://img.shields.io/badge/Docker-2496ED?style=flat-square&logo=docker&logoColor=white)
 - [OpenLLMetry](https://github.com/traceloop/openllmetry) - OpenTelemetry for LLM apps. ![Universal](https://img.shields.io/badge/Universal-636363?style=flat-square) ![⭐](https://img.shields.io/github/stars/traceloop/openllmetry?style=social&label=)
 - [Phoenix](https://phoenix.arize.com) - ML observability from Arize. ![Universal](https://img.shields.io/badge/Universal-636363?style=flat-square) ![Docker](https://img.shields.io/badge/Docker-2496ED?style=flat-square&logo=docker&logoColor=white)
+- [Future AGI](https://github.com/future-agi/future-agi) - Open-source platform for agent simulation, evaluating, tracing, guarding, and auto-improving AI agents ![Docker](https://img.shields.io/badge/Docker-2496ED?style=flat-square&logo=docker&logoColor=white) ![⭐](https://img.shields.io/github/stars/future-agi/future-agi?style=social&label=)
 
 ### Image and video agents
 
