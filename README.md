@@ -6,7 +6,7 @@
 
 <p align="center">
   <a href="https://awesome.re"><img src="https://awesome.re/badge.svg" alt="Awesome"></a>
-  <a href="https://github.com/momenbasel/awesome-mac-mini-homeserver/stargazers"><img src="https://img.shields.io/github/stars/momenbasel/awesome-mac-mini-homeserver?style=flat&logo=github&color=yellow" alt="Stars"></a>
+  <a href="https://github.com/momenbasel/awesome-mac-mini-homeserver"><img src="https://img.shields.io/github/stars/momenbasel/awesome-mac-mini-homeserver?style=flat&logo=github&color=yellow" alt="Stars"></a>
   <a href="https://github.com/momenbasel/awesome-mac-mini-homeserver/network/members"><img src="https://img.shields.io/github/forks/momenbasel/awesome-mac-mini-homeserver?style=flat&logo=github&color=blue" alt="Forks"></a>
   <a href="LICENSE"><img src="https://img.shields.io/badge/License-CC0--1.0-lightgrey.svg?style=flat" alt="License"></a>
   <a href="CONTRIBUTING.md"><img src="https://img.shields.io/badge/PRs-welcome-brightgreen.svg?style=flat" alt="PRs Welcome"></a>
@@ -34,7 +34,7 @@
 </p>
 
 <p align="center">
-  <em>If this list saves you time, please <a href="https://github.com/momenbasel/awesome-mac-mini-homeserver/stargazers">star the repo</a> - it genuinely helps other Mac mini owners discover it.</em>
+  <em>If this list saves you time, please <a href="https://github.com/momenbasel/awesome-mac-mini-homeserver">star the repo</a> - it genuinely helps other Mac mini owners discover it.</em>
 </p>
 
 ## What is this, in plain English?
