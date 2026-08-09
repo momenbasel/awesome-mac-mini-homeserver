@@ -5,7 +5,7 @@ Thanks for considering a contribution. This list only accepts tools that fit a M
 ## Entry format
 
 ```
-- [Name](https://url) - Sentence-case description ending with a period. `[TAG]`
+- [Name](https://url) - Sentence-case description ending with a period. <badges>
 ```
 
 Rules:
@@ -14,17 +14,27 @@ Rules:
 2. HTTPS URLs only
 3. Description must be one sentence and end with a period
 4. Sentence case, no marketing fluff
-5. Add the right tags from the Legend in the README
+5. Add the right badges from the Legend in the README (copy-paste from below)
 6. No duplicate links
 
-## Tag legend
+## Badge snippets
 
-- `[AS]` Apple Silicon only
-- `[Intel]` Intel Mac only
-- `[U]` Universal
-- `[D]` Runs via Docker
-- `[N]` macOS native
-- `[P]` Paid or freemium
+Copy the ones that apply, in this order: platform, packaging, paid, stars.
+
+```markdown
+![Apple Silicon](https://img.shields.io/badge/Apple%20Silicon-000000?style=flat-square&logo=apple&logoColor=white)
+![Intel](https://img.shields.io/badge/Intel-0071C5?style=flat-square&logo=intel&logoColor=white)
+![Universal](https://img.shields.io/badge/Universal-636363?style=flat-square)
+![Native](https://img.shields.io/badge/Native-111111?style=flat-square&logo=apple&logoColor=white)
+![Docker](https://img.shields.io/badge/Docker-2496ED?style=flat-square&logo=docker&logoColor=white)
+![Paid](https://img.shields.io/badge/Paid-DAA520?style=flat-square)
+```
+
+For GitHub projects, append a star badge with the repo path:
+
+```markdown
+![⭐](https://img.shields.io/github/stars/OWNER/REPO?style=social&label=)
+```
 
 ## Scope
 
@@ -38,7 +48,7 @@ Rejected: Windows-only apps, deprecated projects, GUI-only apps with no headless
 - [ ] Alphabetical order preserved
 - [ ] Description is one sentence with a period
 - [ ] URL is HTTPS and resolves
-- [ ] Tags applied
+- [ ] Badges applied
 - [ ] `awesome-lint` passes locally: `npx awesome-lint`
 - [ ] No broken links
 

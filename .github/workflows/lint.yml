@@ -15,6 +15,8 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: '20'
+      # Advisory: the README intentionally deviates from the strict awesome spec
+      # (hero sections before the TOC, badge-tagged entries).
       - name: Run awesome-lint
         run: npx awesome-lint || true
 
@@ -25,5 +27,19 @@ jobs:
       - name: Link check
         uses: lycheeverse/lychee-action@v2
         with:
-          args: --verbose --no-progress --max-concurrency 4 './**/*.md'
-          fail: false
+          args: >-
+            --no-progress
+            --max-concurrency 8
+            --accept '200..299,403,429,999'
+            --exclude-path MARKETING.md
+            './**/*.md'
+          fail: true
+
+  shellcheck:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: shellcheck
+        run: |
+          sudo apt-get update -q && sudo apt-get install -y -q shellcheck
+          shellcheck install.sh scripts/*.sh

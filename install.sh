@@ -55,6 +55,12 @@ require_brew() {
     else
         warn "Homebrew not found. Installing..."
         /bin/bash -c "$(curl -fsSL https://raw.githubusercontent.com/Homebrew/install/HEAD/install.sh)"
+        # Fresh installs are not on PATH yet in this session
+        if [[ -x /opt/homebrew/bin/brew ]]; then
+            eval "$(/opt/homebrew/bin/brew shellenv)"
+        elif [[ -x /usr/local/bin/brew ]]; then
+            eval "$(/usr/local/bin/brew shellenv)"
+        fi
     fi
 }
 
@@ -64,11 +70,27 @@ ensure_docker() {
         return 0
     fi
     warn "Docker not running. Recommend installing OrbStack (lightweight) or Docker Desktop."
-    read -r -p "  Install OrbStack via Homebrew Cask? [Y/n] " ans
+    local ans=y
+    if [[ -t 0 && -z "${NONINTERACTIVE:-}" ]]; then
+        read -r -p "  Install OrbStack via Homebrew Cask? [Y/n] " ans
+    else
+        log "Non-interactive mode: installing OrbStack"
+    fi
     case "${ans:-y}" in
-        [yY]*|"") brew install --cask orbstack ;;
+        [yY]*|"") brew_cask_install orbstack ;;
         *) err "Docker is required for stacks with [D] tag. Aborting container steps."; return 1 ;;
     esac
+    log "Starting OrbStack..."
+    open -a OrbStack || true
+    for _ in $(seq 1 45); do
+        if docker info &>/dev/null; then
+            log "Docker engine reachable"
+            return 0
+        fi
+        sleep 2
+    done
+    err "Docker engine did not come up within 90s. Start OrbStack manually and re-run."
+    return 1
 }
 
 brew_install() {
@@ -103,7 +125,6 @@ install_agentic() {
     brew_install llama.cpp
     brew_cask_install lm-studio
     brew_cask_install jan
-    brew_cask_install enchanted
     brew_cask_install msty
 
     if ! command -v npm &>/dev/null; then
@@ -125,6 +146,10 @@ install_agentic() {
     # Start Ollama service
     log "Starting Ollama..."
     brew services start ollama 2>/dev/null || true
+    for _ in $(seq 1 15); do
+        curl -s --max-time 2 http://localhost:11434 >/dev/null 2>&1 && break
+        sleep 2
+    done
 
     # Pull a starter model
     log "Pulling llama3.2:3b (approx 2 GB). Press Ctrl+C to skip."
@@ -133,7 +158,12 @@ install_agentic() {
 
     # Open WebUI + Langfuse via docker compose
     if ensure_docker; then
-        cat > "$compose_dir/compose.yml" <<'YAML'
+        local lf_secret lf_salt
+        lf_secret=$(openssl rand -hex 32)
+        lf_salt=$(openssl rand -hex 16)
+        # Langfuse v2 runs on Postgres alone; v3 needs ClickHouse + Redis + MinIO.
+        # For the full v3 stack use https://langfuse.com/self-hosting/deployment/docker-compose
+        cat > "$compose_dir/compose.yml" <<YAML
 services:
   open-webui:
     image: ghcr.io/open-webui/open-webui:main
@@ -149,15 +179,15 @@ services:
       - "host.docker.internal:host-gateway"
 
   langfuse:
-    image: langfuse/langfuse:latest
+    image: langfuse/langfuse:2
     container_name: langfuse
     restart: unless-stopped
     ports:
       - "3010:3000"
     environment:
       - DATABASE_URL=postgresql://postgres:postgres@langfuse-db:5432/postgres
-      - NEXTAUTH_SECRET=change-me-$(date +%s)
-      - SALT=change-me-salt
+      - NEXTAUTH_SECRET=$lf_secret
+      - SALT=$lf_salt
       - NEXTAUTH_URL=http://localhost:3010
     depends_on:
       - langfuse-db
@@ -195,6 +225,10 @@ install_media() {
     local compose_dir="$HOME/.awesome-mac-mini/media"
     mkdir -p "$compose_dir"/{config/{sonarr,radarr,prowlarr,bazarr,qbittorrent,jellyfin},media/{movies,tv,downloads}}
 
+    local tz
+    tz=$(readlink /etc/localtime 2>/dev/null | sed 's|.*zoneinfo/||')
+    tz="${tz:-Etc/UTC}"
+
     brew_cask_install jellyfin
     brew_cask_install transmission
 
@@ -211,7 +245,7 @@ services:
     environment:
       - PUID=1000
       - PGID=1000
-      - TZ=America/New_York
+      - TZ=$tz
     volumes:
       - ./config/sonarr:/config
       - ./media:/media
@@ -225,7 +259,7 @@ services:
     environment:
       - PUID=1000
       - PGID=1000
-      - TZ=America/New_York
+      - TZ=$tz
     volumes:
       - ./config/radarr:/config
       - ./media:/media
@@ -239,7 +273,7 @@ services:
     environment:
       - PUID=1000
       - PGID=1000
-      - TZ=America/New_York
+      - TZ=$tz
     volumes:
       - ./config/prowlarr:/config
     ports:
@@ -252,7 +286,7 @@ services:
     environment:
       - PUID=1000
       - PGID=1000
-      - TZ=America/New_York
+      - TZ=$tz
     volumes:
       - ./config/bazarr:/config
       - ./media:/media
@@ -266,7 +300,7 @@ services:
     environment:
       - PUID=1000
       - PGID=1000
-      - TZ=America/New_York
+      - TZ=$tz
       - WEBUI_PORT=8080
     volumes:
       - ./config/qbittorrent:/config
@@ -287,7 +321,7 @@ YAML
     echo "  Radarr              http://localhost:7878"
     echo "  Prowlarr            http://localhost:9696"
     echo "  Bazarr              http://localhost:6767"
-    echo "  qBittorrent         http://localhost:8080 (user admin / pass adminadmin)"
+    echo "  qBittorrent         http://localhost:8080 (user admin, temp password: docker logs qbittorrent)"
     echo "  Library root        $compose_dir/media"
 }
 
@@ -303,7 +337,12 @@ install_selfhosted() {
         return 1
     fi
 
-    cat > "$compose_dir/compose.yml" <<'YAML'
+    local tz paperless_secret
+    tz=$(readlink /etc/localtime 2>/dev/null | sed 's|.*zoneinfo/||')
+    tz="${tz:-Etc/UTC}"
+    paperless_secret=$(openssl rand -hex 32)
+
+    cat > "$compose_dir/compose.yml" <<YAML
 services:
   vaultwarden:
     image: vaultwarden/server:latest
@@ -330,8 +369,8 @@ services:
     environment:
       - PAPERLESS_REDIS=redis://paperless-redis:6379
       - PAPERLESS_URL=http://localhost:8777
-      - PAPERLESS_SECRET_KEY=change-me
-      - PAPERLESS_TIME_ZONE=America/New_York
+      - PAPERLESS_SECRET_KEY=$paperless_secret
+      - PAPERLESS_TIME_ZONE=$tz
     volumes:
       - ./data/paperless/data:/usr/src/paperless/data
       - ./data/paperless/media:/usr/src/paperless/media
@@ -382,7 +421,7 @@ menu() {
 ${BOLD}Pick a stack to install${RESET} (numbers separated by commas, e.g. ${CYAN}1,3${RESET} or ${CYAN}all${RESET}):
 
    ${BOLD}1${RESET}  ${MAGENTA}Agentic AI${RESET}          Ollama, Claude Code, Aider, Open WebUI, Langfuse,
-                          Whisper.cpp, Jan, LM Studio, Enchanted, Msty
+                          Whisper.cpp, Jan, LM Studio, Msty
 
    ${BOLD}2${RESET}  ${BLUE}Media Server${RESET}        Jellyfin (native), Sonarr, Radarr, Prowlarr,
                           Bazarr, qBittorrent, Transmission
@@ -412,18 +451,21 @@ run_choice() {
 }
 
 main() {
-    clear
+    [[ -t 1 ]] && clear
     banner
     require_macos
     require_brew
 
     if [[ $# -gt 0 ]]; then
         run_choice "$1"
-    else
+    elif [[ -t 0 ]]; then
         menu
         read -r -p "${BOLD}>${RESET} " choice
         echo ""
         run_choice "${choice:-1}"
+    else
+        err "No TTY and no stack argument. Run: ./install.sh agentic|media|selfhosted|all"
+        exit 1
     fi
 
     step "Done"

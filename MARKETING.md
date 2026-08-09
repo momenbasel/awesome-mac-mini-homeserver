@@ -51,7 +51,7 @@ Open a PR to each with a single new-line entry under the relevant section. Follo
 
 **Title** (keep under 80 chars, no emoji, no clickbait):
 ```
-Show HN: Awesome Mac mini Home Server - 260 curated agentic AI tools
+Show HN: Awesome Mac mini Home Server - 400 curated agentic AI tools
 ```
 
 **First comment** (post right after submission so it's pinned):
@@ -61,7 +61,7 @@ good 24/7 home servers - the M4 pulls 4-7W idle, has 64GB of GPU-addressable
 unified memory, and macOS ships with SMB + Bonjour + launchd + Time Machine
 server built in.
 
-This list is what I wish existed when I started: 260 curated tools across 32
+This list is what I wish existed when I started: 400 curated tools across 32
 categories, a one-command installer with three stacks (agentic AI / media /
 self-hosted), a Time Machine server script that turns an external drive into
 a LAN-wide backup destination, and a RAM-sizing table for which local LLM fits
@@ -81,7 +81,7 @@ Best posting times: **Tuesday-Thursday, 8-10am PST**. Avoid weekends.
 ## 3. Reddit
 
 ### r/selfhosted  (~450k subscribers)
-- Title: `I built a curated list for running Mac mini as a 24/7 home server - 260 tools, one-command installers`
+- Title: `I built a curated list for running Mac mini as a 24/7 home server - 400 tools, one-command installers`
 - Body:
   ```
   Hey r/selfhosted, after running a Mac mini as my always-on home server for
@@ -89,7 +89,7 @@ Best posting times: **Tuesday-Thursday, 8-10am PST**. Avoid weekends.
 
   Link: https://github.com/momenbasel/awesome-mac-mini-homeserver
 
-  - 260 tools curated, ~32 categories
+  - 400 tools curated, ~32 categories
   - Agentic AI (Ollama, Claude Code, MLX) is the headline section because Mac
     mini is genuinely best in class here - 4-7W idle, 64GB unified memory,
     Metal + ANE all usable
@@ -102,11 +102,11 @@ Best posting times: **Tuesday-Thursday, 8-10am PST**. Avoid weekends.
   ```
 
 ### r/macmini  (~35k subscribers)
-- Title: `Curated list: 260 tools for turning your Mac mini into a 24/7 home server`
+- Title: `Curated list: 400 tools for turning your Mac mini into a 24/7 home server`
 - Focus on the hardware angle: "if you're wondering what to do with your old M1 mini..."
 
 ### r/homelab  (~1M subscribers)
-- Title: `Mac mini as a homelab node - 260-tool curated list (agentic AI, self-hosted, media)`
+- Title: `Mac mini as a homelab node - 400-tool curated list (agentic AI, self-hosted, media)`
 - Be defensive - r/homelab skews Linux/x86. Lead with power-per-watt numbers.
 
 ### r/LocalLLaMA  (~600k subscribers)
@@ -125,7 +125,7 @@ Best posting times: **Tuesday-Thursday, 8-10am PST**. Avoid weekends.
 ```
 I built a curated list for turning a Mac mini into a 24/7 agentic AI home server.
 
-260 tools across 32 categories.
+400 tools across 32 categories.
 Three one-command installers.
 Time Machine server script.
 CC0 licensed.
@@ -147,11 +147,11 @@ Tag: @sindresorhus @SimonW @awesome_re #MacMini #SelfHosted #LocalLLM #HomeLab
 ## 5. Product Hunt
 
 - Category: `Developer Tools` or `Open Source`
-- Tagline (60 char max): `260 curated tools to turn a Mac mini into an AI home server`
+- Tagline (60 char max): `400 curated tools to turn a Mac mini into an AI home server`
 - Description:
   ```
   The Apple Silicon Mac mini is the best silent, low-power, AI-capable home
-  server you can buy. This curated list has 260 tools across 32 categories
+  server you can buy. This curated list has 400 tools across 32 categories
   plus three one-command installers to get you from zero to working in
   twenty minutes.
   ```
@@ -162,7 +162,7 @@ Tag: @sindresorhus @SimonW @awesome_re #MacMini #SelfHosted #LocalLLM #HomeLab
 
 ## 6. Dev.to / Medium article (optional deep dive)
 
-Title: `How I turned a Mac mini into a 24/7 AI home server (and the 260 tools that made it work)`
+Title: `How I turned a Mac mini into a 24/7 AI home server (and the 400 tools that made it work)`
 
 Sections:
 1. Why Mac mini beats every alternative for this use case

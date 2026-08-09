@@ -12,6 +12,6 @@
 - [ ] Alphabetical order preserved within subsection
 - [ ] Description is one sentence, sentence case, ends with a period
 - [ ] HTTPS URL that resolves
-- [ ] Correct tags applied from the Legend
+- [ ] Correct badges applied from the Legend
 - [ ] No duplicate link already in the list
 - [ ] `npx awesome-lint` passes locally

@@ -14,9 +14,6 @@ Turn a Mac mini into a 24/7 local agent host in about 20 minutes.
 ```bash
 # Never sleep, auto-restart on power loss, wake on network
 sudo pmset -a sleep 0 disksleep 0 displaysleep 10 womp 1 autorestart 1 powernap 0
-
-# Keep Terminal's shell alive forever
-caffeinate -disu &
 ```
 
 ## 2. Install core stack
@@ -25,7 +22,7 @@ caffeinate -disu &
 ./install.sh agentic
 ```
 
-That pulls Homebrew, Ollama, llama.cpp, whisper-cpp, Jan, LM Studio, Enchanted, Msty, Claude Code CLI, Aider, Open WebUI, and Langfuse.
+That pulls Homebrew, Ollama, llama.cpp, whisper-cpp, Jan, LM Studio, Msty, Claude Code CLI, Aider, Open WebUI, and Langfuse.
 
 ## 3. Pull a model for your RAM tier
 
@@ -42,19 +39,17 @@ ollama pull qwen2.5:14b
 
 ## 4. Wire Claude Code to local tools
 
+Claude Code manages MCP servers through its own CLI:
+
 ```bash
-mkdir -p ~/.config/claude
-cat > ~/.config/claude/mcp.json <<'JSON'
-{
-  "mcpServers": {
-    "filesystem": {
-      "command": "npx",
-      "args": ["-y", "@modelcontextprotocol/server-filesystem", "/Users/yourname/Work"]
-    }
-  }
-}
-JSON
+# filesystem access scoped to one directory
+claude mcp add filesystem -- npx -y @modelcontextprotocol/server-filesystem ~/Work
+
+# verify
+claude mcp list
 ```
+
+Servers added with `--scope user` follow you into every project; the default scope stays per-project in `.mcp.json`.
 
 ## 5. Expose via Tailscale
 
@@ -66,15 +61,12 @@ sudo tailscale up
 
 ## 6. Run Claude Code as a scheduled worker
 
-```bash
-# ~/Library/LaunchAgents/com.you.claude-worker.plist
-# Runs "claude -p 'review and summarize yesterday git log'" every morning at 8 AM.
-```
-
-Launch it:
+Create `~/Library/LaunchAgents/com.local.claude-morning.plist` from the template in [launchd.md](launchd.md) (Recipe 2 runs `claude -p` every morning at 08:00 and pushes the result to ntfy), then:
 
 ```bash
-launchctl load ~/Library/LaunchAgents/com.you.claude-worker.plist
+plutil -lint ~/Library/LaunchAgents/com.local.claude-morning.plist
+launchctl bootstrap gui/$(id -u) ~/Library/LaunchAgents/com.local.claude-morning.plist
+launchctl kickstart -k gui/$(id -u)/com.local.claude-morning   # test it now
 ```
 
 ## Next steps
@@ -83,3 +75,4 @@ launchctl load ~/Library/LaunchAgents/com.you.claude-worker.plist
 - Hook `Langfuse` to capture every request, response, and latency.
 - Add `mem0` or `Letta` for persistent memory across sessions.
 - Use `n8n` or `Dagu` to orchestrate multi-step agent flows.
+- Full launchd patterns, debugging, and pitfalls: [launchd.md](launchd.md).
