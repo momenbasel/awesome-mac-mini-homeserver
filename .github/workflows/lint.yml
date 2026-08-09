@@ -27,6 +27,7 @@ jobs:
       - name: Link check
         uses: lycheeverse/lychee-action@v2
         with:
+          token: ${{ secrets.GITHUB_TOKEN }}
           args: >-
             --no-progress
             --max-concurrency 8
