@@ -149,7 +149,9 @@ sudo ./scripts/time-machine-server.sh /Volumes/YourExternalDrive
 
 One command. APFS/HFS+ aware. SMB + Bonjour discovery. Optional per-Mac quota via `QUOTA_GB=500`.
 
-### Stack components at a glance
+### Stack
+
+- [Clickyy](https://github.com/jayamitkatariya/clickyyy) - Shake your cursor to summon an AI agent that sees your screen and clicks, types, drags, and acts for you on macOS. Open-source, MIT. components at a glance
 
 **Agentic AI**
 ![Ollama](https://img.shields.io/badge/Ollama-000000?style=for-the-badge&logo=ollama&logoColor=white)
