@@ -61,7 +61,14 @@ esac
 # ---- create share ----
 step "Creating SMB share '$SHARE_NAME' for $DISK"
 
-if sharing -l | grep -q "name:\s*$SHARE_NAME"; then
+shares=$(sharing -l) || err "Could not read the current shares."
+if SHARE_NAME="$SHARE_NAME" awk '
+    /^[[:space:]]*name:/ {
+        sub(/^[[:space:]]*name:[[:space:]]*/, "")
+        if ("x" $0 == "x" ENVIRON["SHARE_NAME"]) found = 1
+    }
+    END { exit !found }
+' <<< "$shares"; then
     log "Share '$SHARE_NAME' already exists. Updating..."
     sharing -r "$SHARE_NAME" || true
 fi

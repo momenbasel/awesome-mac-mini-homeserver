@@ -16,8 +16,8 @@
 <link rel="canonical" href="https://momenbasel.github.io/awesome-mac-mini-homeserver/">
 
 <!-- Icons -->
-<link rel="icon" type="image/svg+xml" href="../assets/favicon.svg">
-<link rel="apple-touch-icon" href="../assets/logo.png">
+<link rel="icon" type="image/svg+xml" href="./favicon.svg">
+<link rel="apple-touch-icon" href="https://raw.githubusercontent.com/momenbasel/awesome-mac-mini-homeserver/main/assets/logo.png">
 
 <!-- Open Graph -->
 <meta property="og:type" content="website">
@@ -148,7 +148,7 @@
   .stat .l { font-size: 13px; color: var(--fg-dim); text-transform: uppercase; letter-spacing: 1px; margin-top: 6px; }
 
   /* SECTIONS */
-  section { padding: 70px 0; }
+  section.wrap { padding-block: 48px; }
   section h2 { font-size: clamp(28px, 4vw, 40px); font-weight: 800; margin: 0 0 12px; letter-spacing: -0.8px; }
   section .lede { color: var(--fg-dim); max-width: 720px; font-size: 17px; margin: 0 0 40px; }
 
@@ -185,6 +185,22 @@
   .good { color: var(--ok); }
   .meh { color: var(--warn); }
 
+  html { scroll-padding-top: 85px; }
+  :focus-visible { outline: 2px solid var(--accent); outline-offset: 4px; }
+  .guides { display: flex; flex-wrap: wrap; gap: 6px 22px; margin-top: 20px; }
+  .guides a { color: var(--accent-2); text-underline-offset: 4px; padding: 8px 0; }
+  .power { padding: 24px; border: 1px solid var(--border); border-radius: 14px; background: var(--panel); margin-top: 32px; }
+  .power h3 { margin: 0 0 8px; font-size: 22px; }
+  .power p { margin: 0 0 20px; font-size: 14px; color: var(--fg-dim); }
+  .power-grid, .power output { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px; align-items: end; }
+  .power label, .power output { font-size: 14px; font-weight: 500; }
+  .power input { font: inherit; color: var(--fg); background: var(--bg-2); border: 1px solid var(--fg-dim); border-radius: 6px; padding: 10px 12px; margin-top: 7px; width: 100%; }
+  .power output { grid-column: 1 / -1; color: var(--fg-dim); }
+  .power strong { display: block; color: var(--accent); font-size: 21px; font-variant-numeric: tabular-nums; overflow-wrap: anywhere; }
+  .power .error { margin: 0; }
+  .power .error:not(:empty) { color: var(--warn); margin: 16px 0 0; }
+  .power input[aria-invalid="true"] { border-color: var(--warn); }
+
   /* FOOTER */
   footer { border-top: 1px solid var(--border); padding: 40px 0 60px; text-align: center; color: var(--fg-dim); font-size: 14px; margin-top: 60px; }
   footer a { color: var(--accent); text-decoration: none; }
@@ -194,15 +210,47 @@
     .stats { grid-template-columns: repeat(2, 1fr); }
     .stacks, .features { grid-template-columns: 1fr; }
     nav a { margin-left: 14px; }
+    .power-grid { grid-template-columns: 1fr; }
+    .power output { margin-top: 6px; }
+    .stats { gap: 12px; margin: 40px 0 0; }
+    .stat { padding: 16px 8px; min-width: 0; }
+    .stat .l { letter-spacing: normal; font-size: 12px; }
+    .hero { padding: 48px 20px 24px; }
+    section.wrap { padding-block: 36px; }
+    .install, .install pre, .power { padding: 16px; }
+  }
+  @media (max-width: 620px) {
+    html { scroll-padding-top: 16px; }
+    nav { position: static; }
+    nav .wrap { flex-direction: column; gap: 10px; padding-inline: 16px; }
+    nav .wrap > div:last-child { display: flex; gap: 15px; flex-wrap: wrap; justify-content: center; align-items: center; }
+    nav a { margin-left: 0; padding-block: 9px; }
+    .wrap { padding-inline: 16px; }
+    .hero h1 br { display: none; }
+    .hero h1 .grad { display: block; }
+    .hero p.sub { font-size: 17px; }
+    .eyebrow { letter-spacing: 1px; font-size: 11px; }
+    table { table-layout: fixed; }
+    th, td { padding: 10px 5px; font-size: 13px; overflow-wrap: anywhere; vertical-align: top; }
+    th { letter-spacing: normal; }
+    .power strong { font-size: 18px; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .btn-primary, .cta-row a, .stack { transition: none; }
+    .btn-primary:hover, .stack:hover { transform: none; }
+  }
+  @media (max-width: 350px) {
+    .power output { grid-template-columns: 1fr; gap: 10px; }
   }
 </style>
+<script defer src="./power.js"></script>
 </head>
 <body>
 
 <nav>
   <div class="wrap">
     <div class="brand">
-      <img src="../assets/favicon.svg" alt="">
+      <img src="./favicon.svg" alt="">
       <span>Awesome Mac mini</span>
     </div>
     <div>
@@ -238,8 +286,8 @@
   <h2>Why a Mac mini?</h2>
   <p class="lede">Because nothing else hits the sweet spot of silent, low-power, AI-capable, and always-on quite like an Apple Silicon Mac mini.</p>
 
-  <table>
-    <thead><tr><th></th><th>Mac mini M4</th><th>Typical x86 SFF</th></tr></thead>
+  <table aria-label="Home server hardware comparison">
+    <thead><tr><th scope="col">Feature</th><th scope="col">Mac mini M4</th><th scope="col">Typical x86 SFF</th></tr></thead>
     <tbody>
       <tr><td>Idle power</td><td class="good">4-7 W</td><td class="meh">15-35 W</td></tr>
       <tr><td>Peak power</td><td class="good">~65 W</td><td class="meh">120-200 W</td></tr>
@@ -249,6 +297,29 @@
       <tr><td>Built-in services</td><td class="good">SMB, AFP, HomeKit, Time Machine, AirPlay</td><td class="meh">None native</td></tr>
     </tbody>
   </table>
+
+  <div class="power" id="power" hidden>
+    <h3>Estimate your electricity bill</h3>
+    <p id="power-help">For 24/7 use over 365 days. Replace the example values with your average power at the wall and the price per kWh from your bill. Costs use your currency and exclude fixed fees.</p>
+    <div class="power-grid">
+      <label>Average power (W)
+        <input id="watts" type="number" inputmode="decimal" min="0" step="any" value="5" required aria-describedby="power-help power-error">
+      </label>
+      <label>Price per kWh
+        <input id="rate" type="number" inputmode="decimal" min="0" step="any" value="0.20" required aria-describedby="power-help power-error">
+      </label>
+      <output for="watts rate" aria-live="polite" aria-atomic="true">
+        <span>Yearly energy<strong id="energy"></strong></span>
+        <span>Yearly cost<strong id="cost"></strong></span>
+      </output>
+    </div>
+    <p id="power-error" class="error" role="status"></p>
+  </div>
+  <div class="guides">
+    <a href="https://github.com/momenbasel/awesome-mac-mini-homeserver/blob/main/docs/hardware.md">Hardware by workload</a>
+    <a href="https://github.com/momenbasel/awesome-mac-mini-homeserver/blob/main/docs/ram-sizing-llm.md">Memory for local models</a>
+    <a href="https://github.com/momenbasel/awesome-mac-mini-homeserver/blob/main/docs/power-management.md">Power management</a>
+  </div>
 
   <div class="features" style="margin-top:40px">
     <div class="feature">
@@ -329,10 +400,11 @@
 </section>
 
 <section id="install" class="wrap">
-  <h2>Install in 10 seconds</h2>
-  <p class="lede">One curl command. Reviewable before running. No sudo unless you say so.</p>
+  <h2>Review and install</h2>
+  <p class="lede">Read the installer before running it. Choose one stack from the menu or pass a stack name directly.</p>
+  <div class="guides"><a href="https://github.com/momenbasel/awesome-mac-mini-homeserver/blob/main/install.sh">Read install.sh on GitHub</a></div>
   <div class="install">
-    <pre><span class="c"># review the script first</span>
+    <pre tabindex="0" aria-label="Installer examples"><span class="c"># review the script first</span>
 <span class="p">curl</span> -fsSL https://raw.githubusercontent.com/momenbasel/awesome-mac-mini-homeserver/main/install.sh -o install.sh
 <span class="p">chmod</span> +x install.sh
 
