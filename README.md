@@ -440,6 +440,7 @@ Tools that exploit the Mac mini's unique hardware - Neural Engine, Metal Perform
 - [Draw Things](https://drawthings.ai) - Apple Silicon native Stable Diffusion app with CLI. ![Apple Silicon](https://img.shields.io/badge/Apple%20Silicon-000000?style=flat-square&logo=apple&logoColor=white) ![Native](https://img.shields.io/badge/Native-111111?style=flat-square&logo=apple&logoColor=white)
 - [Fooocus](https://github.com/lllyasviel/Fooocus) - Simplified SDXL generation UI. ![Universal](https://img.shields.io/badge/Universal-636363?style=flat-square) ![⭐](https://img.shields.io/github/stars/lllyasviel/Fooocus?style=social&label=)
 - [InvokeAI](https://invoke-ai.github.io/InvokeAI/) - Professional Stable Diffusion platform. ![Universal](https://img.shields.io/badge/Universal-636363?style=flat-square)
+- [Phosphene](https://phosphene.video) - Apple Silicon native local video, photo editing, speech, and music studio with MCP server and CLI for headless agent workflows. ![Apple Silicon](https://img.shields.io/badge/Apple%20Silicon-000000?style=flat-square&logo=apple&logoColor=white) ![Native](https://img.shields.io/badge/Native-111111?style=flat-square&logo=apple&logoColor=white) ![⭐](https://img.shields.io/github/stars/mrbizarro/Phosphene?style=social&label=)
 
 ### Agent bridges
 
