@@ -457,6 +457,7 @@ Pick the right mini. Unified memory is not upgradeable, choose generously.
 | Mac mini M2 / M2 Pro | 2023 | 8 / 16 GB | 24 / 32 GB | 8 TB | Sweet spot for most home servers |
 | Mac mini M4 / M4 Pro | 2024 | 16 / 24 GB | 32 / 64 GB | 8 TB | Best for agentic workloads and 70B models |
 
+- [EIA-310 Rack Fit Calculator](https://github.com/BayProto/rack-fit-calculator) - Open-source 10" and 19" rack fit checker for Mac minis. ![Universal](https://img.shields.io/badge/Universal-636363?style=flat-square) ![⭐](https://img.shields.io/github/stars/BayProto/rack-fit-calculator?style=social&label=)
 - [Macs Fan Control](https://crystalidea.com/macs-fan-control) - Monitor and override fan curves. ![Universal](https://img.shields.io/badge/Universal-636363?style=flat-square) ![Native](https://img.shields.io/badge/Native-111111?style=flat-square&logo=apple&logoColor=white)
 - [Network UPS Tools](https://networkupstools.org) - NUT client for safe shutdown with a UPS. ![Universal](https://img.shields.io/badge/Universal-636363?style=flat-square) ![Native](https://img.shields.io/badge/Native-111111?style=flat-square&logo=apple&logoColor=white)
 - [OWC Thunderbolt docks](https://eshop.macsales.com/shop/docks) - Quality hubs for storage and display expansion. ![Universal](https://img.shields.io/badge/Universal-636363?style=flat-square)
